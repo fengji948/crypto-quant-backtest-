@@ -1,3 +1,4 @@
+import os
 import ccxt
 import pandas as pd
 import numpy as np
@@ -8,9 +9,9 @@ from datetime import datetime
 
 # --- 欧易API配置 (替换为你自己的) ---
 # 如果只是测试信号，可以先不填，下单函数会被跳过
-API_KEY = '你的API_KEY'
-SECRET_KEY = '你的SECRET_KEY'
-PASSPHRASE = '你的PASSPHRASE'
+API_KEY = os.getenv("OKX_API_KEY", "")
+SECRET_KEY = os.getenv("OKX_SECRET_KEY", "")
+PASSPHRASE = os.getenv("OKX_PASSPHRASE", "")
 
 # --- 策略参数 ---
 SYMBOL = 'SOL/USDT'       # 交易对
@@ -69,7 +70,7 @@ def fetch_and_calculate(exchange):
 
 def execute_trade(exchange, signal_type):
     """执行交易下单"""
-    if not (API_KEY and SECRET_KEY and PASSPHRASE):
+    if os.getenv("OKX_ENABLE_ORDERS") != "1" or not (API_KEY and SECRET_KEY and PASSPHRASE):
         return # 没密钥直接返回
 
     try:
