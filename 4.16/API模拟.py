@@ -1,3 +1,4 @@
+import os
 import requests
 import time
 import hmac
@@ -5,9 +6,9 @@ import base64
 import json
 
 # ================= 填入你的模拟盘 API 信息 =================
-API_KEY = "811f149c-c07f-4708-a9a0-1bfdf30c58d7"
-SECRET_KEY = "9BC6B1B93FB7A9D4A200611127F20523"
-PASSPHRASE = "15835379424qQ!" # <--- 注意！这个必须你自己填
+API_KEY = os.getenv("OKX_API_KEY", "")
+SECRET_KEY = os.getenv("OKX_SECRET_KEY", "")
+PASSPHRASE = os.getenv("OKX_PASSPHRASE", "")
 # =========================================================
 
 def get_timestamp():
@@ -64,4 +65,6 @@ def place_demo_market_order():
         print(f"请求发生异常: {e}")
 
 if __name__ == "__main__":
+    if os.getenv("OKX_ENABLE_DEMO_ORDERS") != "1" or not all((API_KEY, SECRET_KEY, PASSPHRASE)):
+        raise SystemExit("Demo order execution disabled. Configure demo credentials and explicit opt-in first.")
     place_demo_market_order()
